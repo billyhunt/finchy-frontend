@@ -4,10 +4,11 @@ const nextConfig = {
   outputFileTracingRoot: __dirname,
   output: 'export',
   trailingSlash: true,
+  basePath: process.env.NODE_ENV === 'production' ? '/finchy-frontend' : '',
   images: {
     unoptimized: true
   },
-  assetPrefix: process.env.NODE_ENV === 'production' ? 'https://billyhunt.com' : '',
+  assetPrefix: process.env.NODE_ENV === 'production' ? 'https://billyhunt.com/finchy-frontend' : '',
 }
 
 module.exports = nextConfig

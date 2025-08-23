@@ -2,7 +2,7 @@
   "name": "finchy-nj-ui-modernization",
   "version": "1.0.0",
   "description": "Finchy - NJ UI Modernization Assistant powered by AI with feedback system",
-  "homepage": "https://billyhunt.com",
+  "homepage": "https://billyhunt.com/finchy-frontend",
   "main": "index.js",
   "scripts": {
     "dev": "next dev",
