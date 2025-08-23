@@ -9,7 +9,6 @@ const ChatInterface = ({
   onSendMessage,
   onFeedback,
   isLoading,
-  onViewPDFs,
 }) => {
   const [inputMessage, setInputMessage] = useState("");
   const messagesEndRef = useRef(null);
@@ -94,7 +93,7 @@ const ChatInterface = ({
                         Finchy
                       </span>
                     </div>
-                    <MessageBubble content={conversation.answer} onViewPDFs={onViewPDFs} />
+                    <MessageBubble content={conversation.answer} />
                   </div>
 
                   {/* Feedback Buttons */}

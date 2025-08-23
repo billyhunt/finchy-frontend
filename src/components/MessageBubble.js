@@ -1,7 +1,9 @@
 import React from "react";
 import { FileText, ExternalLink } from "lucide-react";
+import { useRouter } from "next/router";
 
-const MessageBubble = ({ content, onViewPDFs }) => {
+const MessageBubble = ({ content }) => {
+  const router = useRouter();
   // Function to detect PDF mentions and add links
   const renderContentWithPDFLinks = (text) => {
     // Check for common PDF-related terms
@@ -48,7 +50,7 @@ const MessageBubble = ({ content, onViewPDFs }) => {
                     {source.title}
                   </div>
                   <button
-                    onClick={onViewPDFs}
+                    onClick={() => router.push("/detail-viewer")}
                     className="text-info-600 text-xs mb-2 break-all hover:text-info-800 hover:underline cursor-pointer text-left w-full"
                   >
                     {source.url}

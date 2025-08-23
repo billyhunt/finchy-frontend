@@ -1,15 +1,14 @@
 import React, { useState, useEffect } from "react";
-import ChatInterface from "./components/ChatInterface";
-import FeedbackModal from "./components/FeedbackModal";
-import Header from "./components/Header";
-import LoginModal from "./components/LoginModal";
-import FinchyIcon from "./components/FinchyIcon";
-import PDFViewer from "./components/PDFViewer";
+import ChatInterface from "../src/components/ChatInterface";
+import FeedbackModal from "../src/components/FeedbackModal";
+import Header from "../src/components/Header";
+import LoginModal from "../src/components/LoginModal";
+import FinchyIcon from "../src/components/FinchyIcon";
 import { LogIn } from "lucide-react";
-import { mockLLMResponse } from "./utils/mockData";
-import mockAuthService from "./services/mockAuthService";
+import { mockLLMResponse } from "../src/utils/mockData";
+import mockAuthService from "../src/services/mockAuthService";
 
-function App() {
+export default function Home() {
   const [conversations, setConversations] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
   const [showFeedbackModal, setShowFeedbackModal] = useState(false);
@@ -17,7 +16,6 @@ function App() {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [user, setUser] = useState(null);
   const [showLoginModal, setShowLoginModal] = useState(false);
-  const [currentView, setCurrentView] = useState("chat");
 
   // Initialize authentication on component mount
   useEffect(() => {
@@ -187,24 +185,17 @@ function App() {
         user={user}
         onLogin={() => setShowLoginModal(true)}
         onLogout={handleLogout}
-        onViewChange={setCurrentView}
-        currentView={currentView}
       />
 
       <div className="max-w-6xl mx-auto p-6">
         {isAuthenticated ? (
           <>
-            {currentView === "chat" ? (
-              <ChatInterface
-                conversations={conversations}
-                onSendMessage={handleSendMessage}
-                onFeedback={handleFeedback}
-                isLoading={isLoading}
-                onViewPDFs={() => setCurrentView("pdfs")}
-              />
-            ) : (
-              <PDFViewer />
-            )}
+            <ChatInterface
+              conversations={conversations}
+              onSendMessage={handleSendMessage}
+              onFeedback={handleFeedback}
+              isLoading={isLoading}
+            />
 
             {showFeedbackModal && (
               <FeedbackModal
@@ -251,5 +242,3 @@ function App() {
     </div>
   );
 }
-
-export default App;

@@ -2,10 +2,9 @@ import React, { useState, useEffect } from "react";
 import { Download, Upload, FileText, Eye, Trash2, Plus } from "lucide-react";
 import { Document, Page, pdfjs } from 'react-pdf';
 import 'react-pdf/dist/esm/Page/AnnotationLayer.css';
-import 'react-pdf/dist/esm/Page/TextLayer.css';
 
-// Configure PDF.js worker for react-pdf v6
-pdfjs.GlobalWorkerOptions.workerSrc = `//unpkg.com/pdfjs-dist@${pdfjs.version}/build/pdf.worker.min.js`;
+// Configure PDF.js worker for react-pdf v5
+pdfjs.GlobalWorkerOptions.workerSrc = '/pdf.worker.min.js';
 
 const PDFViewer = () => {
   const [selectedFile, setSelectedFile] = useState(null);

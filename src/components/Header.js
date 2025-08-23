@@ -1,9 +1,11 @@
 import React, { useState } from "react";
 import { LogIn, LogOut, User, Menu, X } from "lucide-react";
 import FinchyIcon from "./FinchyIcon";
+import { useRouter } from "next/router";
 
-const Header = ({ isAuthenticated, onLogin, onLogout, user, onViewChange, currentView }) => {
+const Header = ({ isAuthenticated, onLogin, onLogout, user }) => {
   const [showMobileMenu, setShowMobileMenu] = useState(false);
+  const router = useRouter();
 
   const handleLogin = () => {
     // Mock login - in production this will integrate with AWS Cognito
@@ -36,9 +38,9 @@ const Header = ({ isAuthenticated, onLogin, onLogout, user, onViewChange, curren
           <div className="hidden md:flex items-center space-x-6">
             <nav className="flex items-center space-x-6">
               <button
-                onClick={() => onViewChange("chat")}
+                onClick={() => router.push("/")}
                 className={`transition-colors font-medium ${
-                  currentView === "chat"
+                  router.pathname === "/"
                     ? "text-primary-600 border-b-2 border-primary-600 pb-1"
                     : "text-secondary-600 hover:text-primary-600"
                 }`}
@@ -46,9 +48,9 @@ const Header = ({ isAuthenticated, onLogin, onLogout, user, onViewChange, curren
                 Chat
               </button>
               <button
-                onClick={() => onViewChange("pdfs")}
+                onClick={() => router.push("/detail-viewer")}
                 className={`transition-colors font-medium ${
-                  currentView === "pdfs"
+                  router.pathname === "/detail-viewer"
                     ? "text-primary-600 border-b-2 border-primary-600 pb-1"
                     : "text-secondary-600 hover:text-primary-600"
                 }`}
@@ -108,11 +110,11 @@ const Header = ({ isAuthenticated, onLogin, onLogout, user, onViewChange, curren
             <nav className="flex flex-col space-y-3 mb-4">
               <button
                 onClick={() => {
-                  onViewChange("chat");
+                  router.push("/");
                   setShowMobileMenu(false);
                 }}
                 className={`transition-colors font-medium py-2 text-left ${
-                  currentView === "chat"
+                  router.pathname === "/"
                     ? "text-primary-600 bg-primary-50 border-l-4 border-primary-600 pl-3"
                     : "text-secondary-600 hover:text-primary-600"
                 }`}
@@ -121,11 +123,11 @@ const Header = ({ isAuthenticated, onLogin, onLogout, user, onViewChange, curren
               </button>
               <button
                 onClick={() => {
-                  onViewChange("pdfs");
+                  router.push("/detail-viewer");
                   setShowMobileMenu(false);
                 }}
                 className={`transition-colors font-medium py-2 text-left ${
-                  currentView === "pdfs"
+                  router.pathname === "/detail-viewer"
                     ? "text-primary-600 bg-primary-50 border-l-4 border-primary-600 pl-3"
                     : "text-secondary-600 hover:text-primary-600"
                 }`}
