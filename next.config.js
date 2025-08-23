@@ -8,7 +8,7 @@ const nextConfig = {
   images: {
     unoptimized: true
   },
-  assetPrefix: process.env.NODE_ENV === 'production' ? 'https://billyhunt.com/finchy-frontend' : '',
+  assetPrefix: process.env.NODE_ENV === 'production' ? 'https://billyhunt.github.io/finchy-frontend' : '',
 }
 
 module.exports = nextConfig
