@@ -6,7 +6,8 @@ const nextConfig = {
   trailingSlash: true,
   images: {
     unoptimized: true
-  }
+  },
+  assetPrefix: process.env.NODE_ENV === 'production' ? 'https://billyhunt.com' : '',
 }
 
 module.exports = nextConfig
